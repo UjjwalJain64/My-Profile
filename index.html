@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mist" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ujjwal Jain — Sanctuary Editorial Portfolio</title>
+  <meta name="description" content="Personal brand and editorial portfolio of Ujjwal Jain — B.Sc. Computer Science scholar at UNSW Bengaluru, C systems & autonomous AI builder in Google Antigravity, and visual storyteller (@fleeting.realms)." />
+
+  <!-- Google Fonts: Cormorant Garamond (400-700 + Italic), Plus Jakarta Sans (400-800), JetBrains Mono (400-700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       SANCTUARY EDITORIAL THEME TOKENS ("MORNING MIST" & "TWILIGHT MOSS")
+       ========================================================================== */
+    :root,
+    [data-theme="mist"] {
+      --bg-primary: #F6F4EE;
+      --bg-elevated: #FCFBF8;
+      --bg-elevated-hover: #FFFFFF;
+      --bg-secondary-botanical: #EFECE4;
+      --bg-glass: rgba(246, 244, 238, 0.86);
+      --text-primary: #232925;
+      --text-secondary: #5A655E;
+      --text-tertiary: #7C8880;
+      --accent-sage: #5F7A6A;
+      --accent-sage-soft: rgba(95, 122, 106, 0.11);
+      --accent-amber: #B88346;
+      --hl-wash: rgba(184, 131, 70, 0.19);
+      --hl-sage-wash: rgba(95, 122, 106, 0.15);
+      --border-stone: rgba(35, 41, 37, 0.11);
+      --border-strong: rgba(95, 122, 106, 0.45);
+      --halo-sage: rgba(95, 122, 106, 0.055);
+      --halo-amber: rgba(184, 131, 70, 0.065);
+      --shadow-sanctuary: 0 22px 52px -18px rgba(35, 41, 37, 0.07);
+      --shadow-hover: 0 28px 64px -18px rgba(35, 41, 37, 0.12);
+      --btn-primary-bg: #232925;
+      --btn-primary-text: #FCFBF8;
+      --modal-backdrop: rgba(35, 41, 37, 0.42);
+    }
+
+    [data-theme="moss"] {
+      --bg-primary: #151B18;
+      --bg-elevated: #1C2420;
+      --bg-elevated-hover: #212B26;
+      --bg-secondary-botanical: #18201C;
+      --bg-glass: rgba(21, 27, 24, 0.86);
+      --text-primary: #EAE7DF;
+      --text-secondary: #9AA69F;
+      --text-tertiary: #738078;
+      --accent-sage: #9BB5A5;
+      --accent-sage-soft: rgba(155, 181, 165, 0.12);
+      --accent-amber: #D4A86A;
+      --hl-wash: rgba(212, 168, 106, 0.22);
+      --hl-sage-wash: rgba(155, 181, 165, 0.18);
+      --border-stone: rgba(234, 231, 223, 0.12);
+      --border-strong: rgba(155, 181, 165, 0.45);
+      --halo-sage: rgba(155, 181, 165, 0.05);
+      --halo-amber: rgba(212, 168, 106, 0.055);
+      --shadow-sanctuary: 0 24px 60px -18px rgba(0, 0, 0, 0.5);
+      --shadow-hover: 0 32px 72px -18px rgba(0, 0, 0, 0.65);
+      --btn-primary-bg: #9BB5A5;
+      --btn-primary-text: #151B18;
+      --modal-backdrop: rgba(8, 12, 10, 0.74);
+    }
+
+    /* Base Typography & Unhurried Theme Crossfade */
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16.5px;
+      line-height: 1.8;
+      transition: background-color 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background-color: var(--accent-sage);
+      color: var(--bg-elevated);
+    }
+
+    /* ==========================================================================
+       CUSTOM BOLD EDITORIAL HIGHLIGHT TREATMENTS
+       ========================================================================== */
+    .hl-ink {
+      font-weight: 700;
+      color: var(--text-primary);
+      background: linear-gradient(transparent 58%, var(--hl-wash) 58%);
+      padding: 0 3px;
+      border-radius: 3px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+
+    .hl-ink-sage {
+      font-weight: 700;
+      color: var(--text-primary);
+      background: linear-gradient(transparent 58%, var(--hl-sage-wash) 58%);
+      padding: 0 3px;
+      border-radius: 3px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .hl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 700;
+      color: var(--accent-sage);
+      background-color: var(--accent-sage-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 9999px;
+      padding: 0.15rem 0.75rem;
+      line-height: 1.4;
+    }
+
+    .hl-pill-amber {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      background-color: var(--hl-wash);
+      border: 1px solid rgba(197, 139, 59, 0.38);
+      border-radius: 9999px;
+      padding: 0.15rem 0.75rem;
+      line-height: 1.4;
+    }
+
+    .hl-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-style: normal;
+      color: var(--text-primary);
+      background: linear-gradient(transparent 64%, var(--hl-wash) 64%);
+      padding: 0 4px;
+    }
+
+    /* Ambient Breathing Radial Light Washes */
+    @keyframes gentleBreathe {
+      0%, 100% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.05) translate(12px, -10px);
+        opacity: 1;
+      }
+    }
+
+    .ambient-sanctuary {
+      background:
+        radial-gradient(circle at 80% 15%, var(--halo-amber) 0%, transparent 52%),
+        radial-gradient(circle at 16% 42%, var(--halo-sage) 0%, transparent 55%),
+        radial-gradient(circle at 75% 85%, var(--halo-sage) 0%, transparent 50%);
+      animation: gentleBreathe 18s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Top Reading Progress Hairline */
+    .reading-hairline {
+      background: linear-gradient(90deg, var(--accent-sage), var(--accent-amber));
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.12s ease-out;
+    }
+
+    /* Sanctuary Cards & Delicate Stone Hairlines */
+    .sanctuary-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-stone);
+      box-shadow: var(--shadow-sanctuary);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.55s ease,
+                  background-color 0.55s ease,
+                  box-shadow 0.55s ease;
+    }
+
+    .sanctuary-card:hover {
+      border-color: var(--border-strong);
+      background-color: var(--bg-elevated-hover);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    .stone-divider {
+      border-color: var(--border-stone);
+      transition: border-color 0.55s ease;
+    }
+
+    /* Color Utilities */
+    .text-sage { color: var(--accent-sage); }
+    .text-amber { color: var(--accent-amber); }
+    .text-muted { color: var(--text-secondary); }
+    .text-faint { color: var(--text-tertiary); }
+
+    /* Tactile Pill Buttons */
+    .btn-primary-editorial {
+      background-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: 1px solid transparent;
+      font-weight: 700;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary-editorial:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 30px -10px rgba(74, 107, 88, 0.35);
+    }
+
+    .btn-stone-outline {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-stone);
+      font-weight: 600;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-stone-outline:hover {
+      border-color: var(--border-strong);
+      background-color: var(--accent-sage-soft);
+      color: var(--accent-sage);
+    }
+
+    /* Floating Glass Header */
+    .floating-header {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-stone);
+      transition: background-color 0.7s ease, border-color 0.7s ease;
+    }
+
+    /* Interactive Astrolabe Rings */
+    .astrolabe-ring-outer {
+      transform-origin: 200px 200px;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .astrolabe-ring-inner {
+      transform-origin: 200px 200px;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .astrolabe-tilt-stage {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out;
+    }
+
+    /* Focus Mode Selector Pills */
+    .focus-mode-btn {
+      border: 1px solid var(--border-stone);
+      color: var(--text-secondary);
+      background-color: var(--bg-primary);
+      font-weight: 600;
+      transition: all 0.35s ease;
+    }
+    .focus-mode-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .focus-mode-btn.active {
+      background-color: var(--accent-sage-soft);
+      border-color: var(--accent-sage);
+      color: var(--accent-sage);
+      font-weight: 700;
+    }
+
+    /* Gentle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Archive Filter Pills */
+    .filter-pill {
+      border: 1px solid var(--border-stone);
+      color: var(--text-secondary);
+      background-color: transparent;
+      font-weight: 600;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+    .filter-pill.active {
+      background-color: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: var(--bg-elevated);
+      font-weight: 700;
+    }
+
+    /* Smooth Card Filtering Transition */
+    .work-item {
+      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+    .work-item.filtering-out {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* Interactive Rail-Track Station Nodes */
+    .station-btn {
+      border: 1px solid var(--border-stone);
+      background-color: var(--bg-elevated);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .station-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .station-btn.active {
+      border-color: var(--accent-sage);
+      background-color: var(--bg-elevated-hover);
+      box-shadow: var(--shadow-hover);
+    }
+    .station-dot {
+      transition: all 0.35s ease;
+    }
+    .station-btn.active .station-dot {
+      background-color: var(--accent-amber);
+      transform: scale(1.35);
+      box-shadow: 0 0 0 5px var(--hl-wash);
+    }
+
+    /* 3D-Tilt Luxury Calling Card */
+    .calling-card-wrapper {
+      perspective: 1200px;
+    }
+    .calling-card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, box-shadow 0.4s ease, border-color 0.4s ease;
+      background: linear-gradient(145deg, var(--bg-elevated) 0%, var(--bg-secondary-botanical) 100%);
+      position: relative;
+    }
+    .calling-card-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(255, 255, 255, 0.18), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .calling-card-3d:hover .calling-card-sheen {
+      opacity: 1;
+    }
+
+    /* Modal Backdrop & Slide-Up */
+    .modal-backdrop {
+      background-color: var(--modal-backdrop);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-sheet {
+      transform: translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    /* Subtle Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-stone);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-sage);
+    }
+  </style>
+</head>
+<body class="relative min-h-screen">
+
+  <!-- Top Reading Progress Hairline -->
+  <div id="readingProgress" class="reading-hairline fixed top-0 left-0 right-0 h-[3px] z-50" aria-hidden="true"></div>
+
+  <!-- Ambient Slow-Breathing Light Washes -->
+  <div class="ambient-sanctuary fixed inset-0 z-0" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       1. FLOATING SANCTUARY HEADER & LIVE BENGALURU IST CLOCK
+       ======================================================================== -->
+  <header class="floating-header sticky top-0 z-40 w-full">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-4">
+      <!-- Geometric UJ Botanical-Astrolabe Monogram + Bold Name -->
+      <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center border stone-divider bg-[var(--bg-elevated)] group-hover:border-[var(--border-strong)] transition-colors duration-500">
+          <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="UJ Botanical-Astrolabe Monogram">
+            <circle cx="24" cy="24" r="20.5" stroke="var(--accent-sage)" stroke-width="1.2" stroke-opacity="0.65" />
+            <circle cx="24" cy="24" r="16" stroke="var(--accent-amber)" stroke-width="0.85" stroke-dasharray="2 4" />
+            <path d="M16.5 16V26C16.5 29.866 19.634 33 23.5 33C27.366 33 30.5 29.866 30.5 26V16" stroke="var(--accent-sage)" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M23.5 16H32.5M28.5 16V29C28.5 32.3137 25.8137 35 22.5 35C20.5 35 18.8 33.9 18 32.4" stroke="var(--accent-amber)" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl sm:text-[23px] tracking-[0.12em] font-bold leading-none">
+            Ujjwal Jain
+          </span>
+          <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-sage font-bold mt-0.5 hidden sm:inline">
+            Editorial Portfolio
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Anchors (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.16em] text-muted font-bold">
+        <a href="#philosophy" class="hover:text-[var(--accent-sage)] transition-colors py-2">Philosophy</a>
+        <a href="#pillars" class="hover:text-[var(--accent-sage)] transition-colors py-2">Pillars</a>
+        <a href="#archive" class="hover:text-[var(--accent-sage)] transition-colors py-2">Selected Works</a>
+        <a href="#chronicle" class="hover:text-[var(--accent-sage)] transition-colors py-2">Chronicle</a>
+        <a href="#connect" class="hover:text-[var(--accent-sage)] transition-colors py-2">Connect</a>
+      </nav>
+
+      <!-- Right Controls: Live IST Clock + Theme Toggle + Mobile Drawer -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Live Real-Time Bengaluru IST Clock -->
+        <div class="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full border stone-divider bg-[var(--bg-elevated)] font-mono text-[11px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-sage)] animate-pulse"></span>
+          <span class="text-faint font-medium">BLR</span>
+          <span id="liveIstClock" class="font-bold text-[var(--text-primary)]">--:--:-- IST</span>
+        </div>
+
+        <!-- Tactile Morning Mist / Twilight Moss Theme Pill Toggle -->
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Switch between Morning Mist and Twilight Moss themes"
+          class="btn-stone-outline rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-mono font-bold tracking-wide cursor-pointer"
+        >
+          <span id="themeIcon" class="text-sage" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span id="themeLabel" class="hidden sm:inline">Twilight Moss</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden btn-stone-outline rounded-full p-2.5 text-muted hover:text-[var(--accent-sage)]"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t stone-divider bg-[var(--bg-elevated)] px-6 py-5">
+      <div class="flex flex-col space-y-3 text-xs uppercase tracking-[0.16em] text-muted font-bold">
+        <a href="#philosophy" class="mobile-nav-link py-2 hover:text-[var(--accent-sage)]">01 &middot; Philosophy</a>
+        <a href="#pillars" class="mobile-nav-link py-2 hover:text-[var(--accent-sage)]">02 &middot; Pillars</a>
+        <a href="#archive" class="mobile-nav-link py-2 hover:text-[var(--accent-sage)]">03 &middot; Selected Works</a>
+        <a href="#chronicle" class="mobile-nav-link py-2 hover:text-[var(--accent-sage)]">04 &middot; Chronicle</a>
+        <a href="#connect" class="mobile-nav-link py-2 hover:text-[var(--accent-sage)]">05 &middot; Connect</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- ======================================================================
+         2. ASYMMETRICAL SPLIT HERO WITH INTERACTIVE "VIEWFINDER & ASTROLABE" RELIC
+         ====================================================================== -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-24 sm:pt-20 sm:pb-32 lg:py-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+
+        <!-- Left Column (7 cols) -->
+        <div class="lg:col-span-7 space-y-8 reveal">
+          <!-- Eyebrow Badge with Live Pulse Dot -->
+          <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border stone-divider bg-[var(--bg-elevated)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--accent-amber)] animate-ping absolute opacity-60"></span>
+            <span class="w-2 h-2 rounded-full bg-[var(--accent-amber)] relative"></span>
+            <span class="font-mono text-[11px] sm:text-xs tracking-[0.14em] uppercase text-[var(--text-primary)] font-bold">
+              12.9716° N, 77.5946° E &middot; BENGALURU, INDIA
+            </span>
+          </div>
+
+          <!-- Sculptural Display Headline Mixing Cormorant Garamond with Bold .hl-ink Highlights -->
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[62px] font-normal tracking-[-0.01em] leading-[1.13] text-[var(--text-primary)]">
+            Architecting <span class="hl-ink font-sans font-extrabold text-[0.76em] tracking-[-0.02em]">quiet precision</span> across <span class="italic text-sage">systems</span>, <span class="hl-ink-sage font-sans font-extrabold text-[0.76em] tracking-[-0.02em]">autonomous AI</span>, and <span class="hl-serif">visual storytelling</span>.
+          </h1>
+
+          <!-- Concise Grounded Bio Paragraph -->
+          <p class="text-muted text-base sm:text-[17.5px] font-normal leading-[1.85] max-w-xl">
+            <span class="hl-ink">Ujjwal Jain</span> &mdash; first-year <span class="hl-ink-sage">B.Sc. Computer Science</span> undergraduate at <span class="hl-ink">UNSW Bengaluru</span>, builder in <span class="hl-ink-sage">C and Google Antigravity</span>, photographer behind <span class="hl-pill font-mono text-xs">@fleeting.realms</span>, and lifelong rail enthusiast.
+          </p>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a
+              href="#archive"
+              class="btn-primary-editorial rounded-full px-7 py-3.5 text-xs sm:text-sm tracking-[0.1em] inline-flex items-center gap-2"
+            >
+              <span>Explore Archive</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/ujjwal-jain-a2b45a428/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-stone-outline rounded-full px-7 py-3.5 text-xs sm:text-sm tracking-[0.1em] inline-flex items-center gap-2.5"
+            >
+              <span>LinkedIn Profile</span>
+              <span class="text-sage font-bold" aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Aperture & Meridian Astrolabe Relic (5 cols) -->
+        <div class="lg:col-span-5 reveal">
+          <div id="astrolabeCard" class="sanctuary-card rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
+            <!-- Top Relic Header -->
+            <div class="flex items-center justify-between pb-4 border-b stone-divider">
+              <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage font-bold">
+                VIEWFINDER &amp; ASTROLABE
+              </span>
+              <span id="astrolabeDegree" class="font-mono text-[11px] font-bold text-amber">
+                000° MERIDIAN
+              </span>
+            </div>
+
+            <!-- Precision SVG Astrolabe with Pointer-Tilt Physics -->
+            <div id="astrolabeTiltStage" class="astrolabe-tilt-stage my-5 flex items-center justify-center">
+              <svg
+                class="w-60 h-60 sm:w-64 sm:h-64 select-none"
+                viewBox="0 0 400 400"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Interactive Aperture and Meridian Astrolabe"
+              >
+                <defs>
+                  <radialGradient id="relicAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="var(--accent-sage)" stop-opacity="0.16" />
+                    <stop offset="65%" stop-color="var(--accent-amber)" stop-opacity="0.08" />
+                    <stop offset="100%" stop-color="var(--accent-sage)" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Ambient Aura -->
+                <circle cx="200" cy="200" r="172" fill="url(#relicAura)" />
+
+                <!-- Fixed Outer Meridian Crosshairs & Degree Marks -->
+                <circle cx="200" cy="200" r="182" stroke="var(--border-stone)" stroke-width="1" />
+                <line x1="200" y1="10" x2="200" y2="26" stroke="var(--accent-amber)" stroke-width="2" stroke-linecap="round" />
+                <line x1="200" y1="374" x2="200" y2="390" stroke="var(--accent-sage)" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="10" y1="200" x2="26" y2="200" stroke="var(--accent-sage)" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="374" y1="200" x2="390" y2="200" stroke="var(--accent-sage)" stroke-width="1.5" stroke-linecap="round" />
+
+                <!-- Rotatable Outer Degree Ring -->
+                <g id="astrolabeOuterRing" class="astrolabe-ring-outer">
+                  <circle cx="200" cy="200" r="160" stroke="var(--accent-sage)" stroke-width="1.3" stroke-opacity="0.65" />
+                  <circle cx="200" cy="200" r="148" stroke="var(--accent-amber)" stroke-width="1" stroke-dasharray="3 9" />
+                  <circle cx="200" cy="40" r="4" fill="var(--accent-amber)" />
+                  <circle cx="360" cy="200" r="3.5" fill="var(--accent-sage)" />
+                  <circle cx="200" cy="360" r="3.5" fill="var(--accent-sage)" />
+                  <circle cx="40" cy="200" r="3.5" fill="var(--accent-sage)" />
+                </g>
+
+                <!-- Rotatable Inner Aperture Geometry -->
+                <g id="astrolabeInnerRing" class="astrolabe-ring-inner">
+                  <circle cx="200" cy="200" r="114" stroke="var(--accent-sage)" stroke-width="1.1" stroke-opacity="0.55" />
+                  <polygon points="200,86 314,200 200,314 86,200" stroke="var(--accent-amber)" stroke-width="1.25" fill="var(--hl-wash)" />
+                  <rect x="120" y="120" width="160" height="160" rx="20" stroke="var(--accent-sage)" stroke-width="1.1" stroke-opacity="0.7" />
+                </g>
+
+                <!-- Central Botanical Horizon & Aperture Core -->
+                <circle cx="200" cy="200" r="56" fill="var(--bg-elevated)" stroke="var(--accent-sage)" stroke-width="1.5" />
+                <path d="M164 208H236" stroke="var(--accent-sage)" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M174 208C174 193.641 185.641 182 200 182C214.359 182 226 193.641 226 208" stroke="var(--accent-amber)" stroke-width="1.6" />
+                <circle cx="200" cy="200" r="4" fill="var(--accent-sage)" />
+              </svg>
+            </div>
+
+            <!-- 4 Clickable Focus Mode Selectors -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4" role="tablist" aria-label="Astrolabe Focus Modes">
+              <button type="button" data-focus-mode="systems" class="focus-mode-btn active rounded-full px-2.5 py-1.5 font-mono text-[10px] tracking-wider cursor-pointer text-center">
+                01 &middot; SYSTEMS
+              </button>
+              <button type="button" data-focus-mode="ai" class="focus-mode-btn rounded-full px-2.5 py-1.5 font-mono text-[10px] tracking-wider cursor-pointer text-center">
+                02 &middot; AI AGENTS
+              </button>
+              <button type="button" data-focus-mode="lens" class="focus-mode-btn rounded-full px-2.5 py-1.5 font-mono text-[10px] tracking-wider cursor-pointer text-center">
+                03 &middot; LENS
+              </button>
+              <button type="button" data-focus-mode="rails" class="focus-mode-btn rounded-full px-2.5 py-1.5 font-mono text-[10px] tracking-wider cursor-pointer text-center">
+                04 &middot; RAILS
+              </button>
+            </div>
+
+            <!-- Live Telemetry Readout Card -->
+            <div class="rounded-2xl p-4 border stone-divider bg-[var(--bg-secondary-botanical)] space-y-1">
+              <div class="flex items-center justify-between">
+                <span id="telemetryTag" class="font-mono text-[10px] uppercase tracking-[0.16em] text-sage font-bold">
+                  ACTIVE FOCUS // SYSTEMS
+                </span>
+                <span id="telemetryCoord" class="font-mono text-[10px] text-faint font-bold">
+                  ISO C99
+                </span>
+              </div>
+              <p id="telemetryHeadline" class="font-sans text-sm font-bold text-[var(--text-primary)]">
+                Linked-List String Structures &amp; Discrete Math
+              </p>
+              <p id="telemetrySub" class="text-xs text-muted font-normal">
+                Low-level C structures, file-less string engines, and formal edge-case verification at UNSW Bengaluru.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SECTION 01 — PHILOSOPHY & EXECUTIVE DOSSIER
+         ====================================================================== -->
+    <section id="philosophy" class="border-t stone-divider py-24 sm:py-32">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+          <!-- Left Column: Reflective Essay on Craftsmanship (7 cols) -->
+          <div class="lg:col-span-7 space-y-7 reveal">
+            <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-sage font-bold">
+              <span>Section 01</span>
+              <span>&middot;</span>
+              <span>Philosophy</span>
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal leading-[1.16]">
+              Where <span class="font-bold">analytical rigor</span> meets <span class="italic text-sage">unhurried observation</span>.
+            </h2>
+
+            <div class="space-y-6 text-muted text-base sm:text-[17px] font-normal leading-[1.85]">
+              <p>
+                Whether writing <span class="hl-ink">pointer-safe C code</span> from first principles or structuring <span class="hl-ink-sage">multi-step reasoning agents</span> in <span class="hl-ink">Google Antigravity</span>, I believe resilient software emerges from calm, deliberate architecture.
+              </p>
+              <p>
+                As a <span class="hl-ink-sage">first-year B.Sc. Computer Science undergraduate</span> at <span class="hl-ink">UNSW Bengaluru</span>, I treat every specification like a mathematical proof&mdash;verifying edge cases methodically rather than relying on fragile assumptions.
+              </p>
+              <p>
+                Away from the terminal, that same patience guides my camera in <span class="hl-ink">Cubbon Park</span> at dawn on <span class="hl-pill font-mono text-xs">@fleeting.realms</span> and shapes my appreciation for <span class="hl-serif">rhythmic, long-distance rail journeys</span> across India.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Structured Executive Dossier Card (5 cols) -->
+          <div class="lg:col-span-5 reveal">
+            <div class="sanctuary-card rounded-[2rem] p-8 sm:p-9 space-y-5">
+              <div class="flex items-center justify-between border-b stone-divider pb-4">
+                <h3 class="font-serif text-2xl sm:text-[28px] font-bold">Executive Dossier</h3>
+                <span class="hl-pill-amber font-mono text-[10px] uppercase tracking-[0.14em]">Verified Profile</span>
+              </div>
+
+              <dl class="space-y-3.5">
+                <div class="border-b stone-divider pb-3">
+                  <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage font-bold mb-0.5">Full Name</dt>
+                  <dd class="text-[15px] font-bold text-[var(--text-primary)]">Ujjwal Jain</dd>
+                </div>
+
+                <div class="border-b stone-divider pb-3">
+                  <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage font-bold mb-0.5">Base</dt>
+                  <dd class="text-[15px] font-bold text-[var(--text-primary)]">Bengaluru, Karnataka, India</dd>
+                </div>
+
+                <div class="border-b stone-divider pb-3">
+                  <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage font-bold mb-0.5">Academic Track</dt>
+                  <dd class="text-[15px] font-bold text-[var(--text-primary)]">B.Sc. Computer Science (First Year) &middot; UNSW Bengaluru</dd>
+                </div>
+
+                <div class="border-b stone-divider pb-3">
+                  <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage font-bold mb-0.5">Core Craft</dt>
+                  <dd class="text-[15px] font-bold text-[var(--text-primary)]">C Systems Programming &middot; Autonomous AI &middot; Visual Storytelling</dd>
+                </div>
+
+                <div class="border-b stone-divider pb-3">
+                  <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage font-bold mb-0.5">Leadership Heritage</dt>
+                  <dd class="text-[15px] font-bold text-[var(--text-primary)]">Former School Sports Captain &amp; Discipline Captain</dd>
+                </div>
+
+                <div class="border-b stone-divider pb-3">
+                  <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage font-bold mb-0.5">Visual Journal</dt>
+                  <dd class="text-[15px] font-bold text-[var(--text-primary)]">
+                    <span class="text-sage">@fleeting.realms</span> <span class="text-muted font-medium text-xs">(Shot on Galaxy S24 Ultra)</span>
+                  </dd>
+                </div>
+
+                <div class="flex items-center justify-between pt-1 gap-3">
+                  <div>
+                    <dt class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-sage font-bold mb-0.5">Verification</dt>
+                    <dd class="font-mono text-xs font-bold text-[var(--text-primary)]">linkedin.com/in/ujjwal-jain-a2b45a428</dd>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      data-copy-linkedin
+                      class="btn-stone-outline rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider cursor-pointer"
+                    >
+                      Copy
+                    </button>
+                    <a
+                      href="https://www.linkedin.com/in/ujjwal-jain-a2b45a428/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-primary-editorial rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider"
+                    >
+                      Open &nearr;
+                    </a>
+                  </div>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SECTION 02 — THREE CORE PILLARS
+         ====================================================================== -->
+    <section id="pillars" class="border-t stone-divider py-24 sm:py-32">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="max-w-2xl mb-16 space-y-3 reveal">
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-sage font-bold">
+            Section 02 &middot; Three Core Pillars
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal">
+            Foundations of <span class="font-bold">systems</span>, <span class="font-bold">intelligence</span>, and <span class="italic text-sage">craft</span>.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+          <!-- Pillar I: Systems & Algorithmic Precision -->
+          <article class="sanctuary-card rounded-[2rem] p-8 sm:p-9 flex flex-col justify-between reveal">
+            <div class="space-y-6">
+              <div class="flex items-center justify-between">
+                <span class="hl-pill font-mono text-xs">PILLAR I</span>
+                <div class="w-11 h-11 rounded-full border stone-divider flex items-center justify-center bg-[var(--accent-sage-soft)] text-sage">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="4" y="4" width="6" height="6" rx="1.5" />
+                    <rect x="14" y="4" width="6" height="6" rx="1.5" />
+                    <rect x="9" y="14" width="6" height="6" rx="1.5" />
+                    <path d="M10 7h4M7 10v2.5A2.5 2.5 0 0 0 9.5 15H9M17 10v2.5A2.5 2.5 0 0 1 14.5 15H15" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-[28px] font-bold leading-snug">
+                <span class="hl-ink">Systems &amp; Algorithmic Precision</span>
+              </h3>
+
+              <p class="text-muted text-[15.5px] font-normal leading-[1.82]">
+                Implementing <span class="hl-ink-sage">linked-list string structures</span>, zero-dependency file-less C utilities, discrete mathematics proofs, and rigorous edge-case verification.
+              </p>
+            </div>
+
+            <div class="pt-6 mt-8 border-t stone-divider flex flex-wrap gap-2">
+              <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full border stone-divider text-[var(--text-primary)]">C99 Memory</span>
+              <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full border stone-divider text-sage">Discrete Math</span>
+            </div>
+          </article>
+
+          <!-- Pillar II: Autonomous AI & Software Craft -->
+          <article class="sanctuary-card rounded-[2rem] p-8 sm:p-9 flex flex-col justify-between reveal">
+            <div class="space-y-6">
+              <div class="flex items-center justify-between">
+                <span class="hl-pill-amber font-mono text-xs">PILLAR II</span>
+                <div class="w-11 h-11 rounded-full border stone-divider flex items-center justify-center bg-[var(--hl-wash)] text-amber">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-[28px] font-bold leading-snug">
+                <span class="hl-ink-sage">Autonomous AI &amp; Software Craft</span>
+              </h3>
+
+              <p class="text-muted text-[15.5px] font-normal leading-[1.82]">
+                Designing structured, <span class="hl-ink">multi-step AI research and reasoning workflows</span> in <span class="hl-ink-sage">Google Antigravity</span> paired with clean, responsive web interfaces.
+              </p>
+            </div>
+
+            <div class="pt-6 mt-8 border-t stone-divider flex flex-wrap gap-2">
+              <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full border stone-divider text-[var(--text-primary)]">Google Antigravity</span>
+              <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full border stone-divider text-amber">Agent Orchestration</span>
+            </div>
+          </article>
+
+          <!-- Pillar III: Visual Storytelling & Rail Chronicles -->
+          <article class="sanctuary-card rounded-[2rem] p-8 sm:p-9 flex flex-col justify-between reveal">
+            <div class="space-y-6">
+              <div class="flex items-center justify-between">
+                <span class="hl-pill font-mono text-xs">PILLAR III</span>
+                <div class="w-11 h-11 rounded-full border stone-divider flex items-center justify-center bg-[var(--accent-sage-soft)] text-sage">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <h3 class="font-serif text-2xl sm:text-[28px] font-bold leading-snug">
+                <span class="hl-ink">Visual Storytelling &amp; Rail Chronicles</span>
+              </h3>
+
+              <p class="text-muted text-[15.5px] font-normal leading-[1.82]">
+                Curating atmospheric mobile photography and Reels on <span class="hl-ink-sage">@fleeting.realms</span>, capturing Bengaluru's quiet sanctuaries and <span class="hl-ink">scenic Indian rail journeys</span>.
+              </p>
+            </div>
+
+            <div class="pt-6 mt-8 border-t stone-divider flex flex-wrap gap-2">
+              <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full border stone-divider text-[var(--text-primary)]">@fleeting.realms</span>
+              <span class="font-mono text-[11px] font-bold px-3 py-1 rounded-full border stone-divider text-sage">Galaxy S24 Ultra</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SECTION 03 — INTERACTIVE SELECTED WORKS & ARCHIVE MODAL
+         ====================================================================== -->
+    <section id="archive" class="border-t stone-divider py-24 sm:py-32">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+
+        <!-- Header & Filter Pills -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal">
+          <div class="space-y-3 max-w-xl">
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-sage font-bold">
+              Section 03 &middot; Selected Works
+            </div>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal">
+              Dossiers in <span class="font-bold">systems</span>, <span class="font-bold">AI tooling</span> &amp; <span class="italic text-sage">craft</span>.
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Filter selected works">
+            <button type="button" data-filter="all" class="filter-pill active rounded-full px-4 py-2 text-xs font-mono tracking-wide cursor-pointer">
+              All Works
+            </button>
+            <button type="button" data-filter="Systems & CS" class="filter-pill rounded-full px-4 py-2 text-xs font-mono tracking-wide cursor-pointer">
+              Systems &amp; CS
+            </button>
+            <button type="button" data-filter="AI & Tooling" class="filter-pill rounded-full px-4 py-2 text-xs font-mono tracking-wide cursor-pointer">
+              AI &amp; Tooling
+            </button>
+            <button type="button" data-filter="Visual & Craft" class="filter-pill rounded-full px-4 py-2 text-xs font-mono tracking-wide cursor-pointer">
+              Visual &amp; Craft
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Curated Project Cards with Bespoke Generative SVG Art Headers -->
+        <div id="worksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <!-- Archive 01: Linked-List String Engine & File-Less C Utilities -->
+          <article
+            data-categories="Systems & CS"
+            data-work-id="c-string-engine"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Dossier for Linked-List String Engine and File-Less C Utilities"
+            class="work-item sanctuary-card rounded-[2rem] overflow-hidden flex flex-col justify-between cursor-pointer group reveal"
+          >
+            <div class="h-36 w-full border-b stone-divider bg-[var(--bg-secondary-botanical)] relative overflow-hidden flex items-center justify-between px-7">
+              <svg class="w-full h-full opacity-90" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="28" y="38" width="64" height="44" rx="10" stroke="var(--accent-sage)" stroke-width="1.8" fill="var(--accent-sage-soft)" />
+                <rect x="132" y="38" width="64" height="44" rx="10" stroke="var(--accent-sage)" stroke-width="1.8" fill="var(--accent-sage-soft)" />
+                <rect x="236" y="38" width="64" height="44" rx="10" stroke="var(--accent-amber)" stroke-width="1.8" fill="var(--hl-wash)" />
+                <circle cx="364" cy="60" r="18" stroke="var(--accent-sage)" stroke-width="1.5" stroke-dasharray="3 3" />
+                <path d="M92 60H132M196 60H236M300 60H346" stroke="var(--text-primary)" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M126 55L132 60L126 65M230 55L236 60L230 65M340 55L346 60L340 65" stroke="var(--text-primary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="absolute top-4 right-5 hl-pill font-mono text-[10px] uppercase tracking-wider">
+                Systems &amp; CS &middot; 2026
+              </span>
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-3">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug group-hover:text-sage transition-colors">
+                  Linked-List String Engine &amp; File-Less C Utilities
+                </h3>
+                <p class="text-muted text-[15px] font-normal leading-[1.8]">
+                  Custom dynamic string manipulation library in C avoiding standard file dependencies, engineered for <span class="hl-ink">deterministic memory safety</span> and <span class="hl-ink-sage">exact mathematical spec compliance</span>.
+                </p>
+              </div>
+
+              <div class="pt-5 border-t stone-divider flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-faint">01 // ISO C99 ARCHITECTURE</span>
+                <span class="font-mono text-xs font-bold text-sage group-hover:translate-x-1 transition-transform">
+                  Inspect Dossier &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Archive 02: Autonomous Research & Reasoning Workflows -->
+          <article
+            data-categories="AI & Tooling"
+            data-work-id="autonomous-workflows"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Dossier for Autonomous Research and Reasoning Workflows"
+            class="work-item sanctuary-card rounded-[2rem] overflow-hidden flex flex-col justify-between cursor-pointer group reveal"
+          >
+            <div class="h-36 w-full border-b stone-divider bg-[var(--bg-secondary-botanical)] relative overflow-hidden flex items-center justify-between px-7">
+              <svg class="w-full h-full opacity-90" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="72" cy="60" r="22" stroke="var(--accent-sage)" stroke-width="1.6" fill="var(--accent-sage-soft)" />
+                <circle cx="210" cy="34" r="18" stroke="var(--accent-amber)" stroke-width="1.6" fill="var(--hl-wash)" />
+                <circle cx="210" cy="86" r="18" stroke="var(--accent-sage)" stroke-width="1.6" fill="var(--accent-sage-soft)" />
+                <circle cx="348" cy="60" r="24" stroke="var(--accent-amber)" stroke-width="1.8" fill="var(--hl-wash)" />
+                <path d="M94 54L192 36M94 66L192 84M228 36L324 54M228 84L324 66" stroke="var(--accent-sage)" stroke-width="1.5" stroke-linecap="round" />
+                <circle cx="72" cy="60" r="4" fill="var(--accent-sage)" />
+                <circle cx="348" cy="60" r="5" fill="var(--accent-amber)" />
+              </svg>
+              <span class="absolute top-4 right-5 hl-pill-amber font-mono text-[10px] uppercase tracking-wider">
+                AI &amp; Tooling &middot; 2026
+              </span>
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-3">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug group-hover:text-sage transition-colors">
+                  Autonomous Research &amp; Reasoning Workflows
+                </h3>
+                <p class="text-muted text-[15px] font-normal leading-[1.8]">
+                  Modular agent orchestration built in <span class="hl-ink">Google Antigravity</span> to synthesize technical documentation, <span class="hl-ink-sage">verify hypotheses without leakage</span>, and present structured findings on clean web dashboards.
+                </p>
+              </div>
+
+              <div class="pt-5 border-t stone-divider flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-faint">02 // GOOGLE ANTIGRAVITY</span>
+                <span class="font-mono text-xs font-bold text-sage group-hover:translate-x-1 transition-transform">
+                  Inspect Dossier &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Archive 03: Numbas Assessment Engine — Formal Bug Discovery -->
+          <article
+            data-categories="Systems & CS"
+            data-work-id="numbas-audit"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Dossier for Numbas Assessment Engine Formal Bug Discovery"
+            class="work-item sanctuary-card rounded-[2rem] overflow-hidden flex flex-col justify-between cursor-pointer group reveal"
+          >
+            <div class="h-36 w-full border-b stone-divider bg-[var(--bg-secondary-botanical)] relative overflow-hidden flex items-center justify-between px-7">
+              <svg class="w-full h-full opacity-90" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="130" cy="60" r="38" stroke="var(--accent-sage)" stroke-width="1.5" />
+                <circle cx="174" cy="60" r="38" stroke="var(--accent-amber)" stroke-width="1.5" fill="var(--hl-wash)" />
+                <path d="M248 36H384M248 60H356M248 84H372" stroke="var(--accent-sage)" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="384" cy="84" r="4" fill="var(--accent-amber)" />
+              </svg>
+              <span class="absolute top-4 right-5 hl-pill-amber font-mono text-[10px] uppercase tracking-wider">
+                Systems &amp; CS &middot; SEP 2026
+              </span>
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-3">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug group-hover:text-sage transition-colors">
+                  Numbas Assessment Engine &mdash; Formal Bug Discovery
+                </h3>
+                <p class="text-muted text-[15px] font-normal leading-[1.8]">
+                  Uncovered an <span class="hl-ink">edge-case evaluation defect</span> in Newcastle University's <span class="hl-ink-sage">Numbas mathematics assessment platform</span> and submitted a formal bug report during first-year coursework.
+                </p>
+              </div>
+
+              <div class="pt-5 border-t stone-divider flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-faint">03 // FORMAL VERIFICATION</span>
+                <span class="font-mono text-xs font-bold text-sage group-hover:translate-x-1 transition-transform">
+                  Inspect Dossier &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Archive 04: @fleeting.realms — Atmospheric Visual Journal -->
+          <article
+            data-categories="Visual & Craft"
+            data-work-id="fleeting-realms"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect Dossier for @fleeting.realms Atmospheric Visual Journal"
+            class="work-item sanctuary-card rounded-[2rem] overflow-hidden flex flex-col justify-between cursor-pointer group reveal"
+          >
+            <div class="h-36 w-full border-b stone-divider bg-[var(--bg-secondary-botanical)] relative overflow-hidden flex items-center justify-between px-7">
+              <svg class="w-full h-full opacity-90" viewBox="0 0 420 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="24" y1="84" x2="396" y2="84" stroke="var(--accent-sage)" stroke-width="1.5" />
+                <line x1="56" y1="94" x2="364" y2="94" stroke="var(--accent-amber)" stroke-width="1.2" stroke-dasharray="6 6" />
+                <path d="M148 84C148 53.0721 173.072 28 204 28C234.928 28 260 53.0721 260 84" stroke="var(--accent-amber)" stroke-width="1.8" fill="var(--hl-wash)" />
+                <path d="M98 84C98 62 110 46 122 36C124 54 114 72 98 84Z" stroke="var(--accent-sage)" stroke-width="1.4" fill="var(--accent-sage-soft)" />
+                <path d="M312 84C312 62 300 46 288 36C286 54 296 72 312 84Z" stroke="var(--accent-sage)" stroke-width="1.4" fill="var(--accent-sage-soft)" />
+              </svg>
+              <span class="absolute top-4 right-5 hl-pill font-mono text-[10px] uppercase tracking-wider">
+                Visual &amp; Craft &middot; ONGOING
+              </span>
+            </div>
+
+            <div class="p-8 flex-1 flex flex-col justify-between space-y-6">
+              <div class="space-y-3">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold leading-snug group-hover:text-sage transition-colors">
+                  @fleeting.realms &mdash; Atmospheric Visual Journal
+                </h3>
+                <p class="text-muted text-[15px] font-normal leading-[1.8]">
+                  Curated mobile photography and cinematic Reels shot on <span class="hl-ink">Samsung Galaxy S24 Ultra</span>, documenting <span class="hl-ink-sage">early morning light in Cubbon Park</span> and rhythmic long-distance train journeys.
+                </p>
+              </div>
+
+              <div class="pt-5 border-t stone-divider flex items-center justify-between">
+                <span class="font-mono text-xs font-bold text-faint">04 // GALAXY S24 ULTRA ARCHIVE</span>
+                <span class="font-mono text-xs font-bold text-sage group-hover:translate-x-1 transition-transform">
+                  Inspect Dossier &rarr;
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SECTION 04 — INTERACTIVE RAIL-TRACK CHRONICLE (4 STATIONS)
+         ====================================================================== -->
+    <section id="chronicle" class="border-t stone-divider py-24 sm:py-32">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div class="space-y-3 max-w-2xl">
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-sage font-bold">
+              Section 04 &middot; The Chronicle
+            </div>
+            <h2 class="font-serif text-3xl sm:text-5xl font-normal">
+              Railway <span class="font-bold">meridian stations</span> of <span class="italic text-sage">discipline &amp; discovery</span>.
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-faint font-bold">
+            SELECT A STATION NODE TO ADVANCE
+          </span>
+        </div>
+
+        <!-- Interactive Horizontal/Vertical Rail-Track Meridian -->
+        <div class="relative reveal">
+          <!-- Continuous Railway Meridian Track Line (Desktop) -->
+          <div class="hidden lg:block absolute top-[26px] left-6 right-6 h-[2px] bg-[var(--border-stone)]" aria-hidden="true">
+            <div id="railProgressTrack" class="h-full bg-[var(--accent-sage)] transition-all duration-500" style="width: 25%;"></div>
+          </div>
+
+          <!-- 4 Station Nodes -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8" role="tablist" aria-label="Chronicle Stations">
+            <!-- Station 01 -->
+            <button type="button" data-station="0" class="station-btn active rounded-2xl p-4 text-left cursor-pointer flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span class="station-dot w-3 h-3 rounded-full bg-[var(--accent-sage)]"></span>
+                <span class="font-mono text-[10px] font-bold text-sage">STATION 01</span>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] font-bold text-amber">LEADERSHIP HERITAGE</div>
+                <div class="font-serif text-lg font-bold leading-snug mt-0.5">Dual School Captaincy</div>
+              </div>
+            </button>
+
+            <!-- Station 02 -->
+            <button type="button" data-station="1" class="station-btn rounded-2xl p-4 text-left cursor-pointer flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span class="station-dot w-3 h-3 rounded-full bg-[var(--accent-sage)]"></span>
+                <span class="font-mono text-[10px] font-bold text-faint">STATION 02</span>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] font-bold text-amber">AUG 2026</div>
+                <div class="font-serif text-lg font-bold leading-snug mt-0.5">UNSW Bengaluru Matriculation</div>
+              </div>
+            </button>
+
+            <!-- Station 03 -->
+            <button type="button" data-station="2" class="station-btn rounded-2xl p-4 text-left cursor-pointer flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span class="station-dot w-3 h-3 rounded-full bg-[var(--accent-sage)]"></span>
+                <span class="font-mono text-[10px] font-bold text-faint">STATION 03</span>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] font-bold text-amber">SEP 2026</div>
+                <div class="font-serif text-lg font-bold leading-snug mt-0.5">Numbas System Audit</div>
+              </div>
+            </button>
+
+            <!-- Station 04 -->
+            <button type="button" data-station="3" class="station-btn rounded-2xl p-4 text-left cursor-pointer flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span class="station-dot w-3 h-3 rounded-full bg-[var(--accent-sage)]"></span>
+                <span class="font-mono text-[10px] font-bold text-faint">STATION 04</span>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] font-bold text-amber">PRESENT</div>
+                <div class="font-serif text-lg font-bold leading-snug mt-0.5">Autonomous AI &amp; @fleeting.realms</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Active Station Spotlight Panel -->
+          <div class="sanctuary-card rounded-[2rem] p-8 sm:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-8 space-y-3">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span id="stationDateBadge" class="hl-pill-amber font-mono text-xs">LEADERSHIP HERITAGE</span>
+                  <span id="stationSector" class="font-mono text-xs font-bold uppercase tracking-wider text-sage">
+                    STATION 01 &middot; GOVERNANCE &amp; COHESION
+                  </span>
+                </div>
+                <h3 id="stationTitle" class="font-serif text-2xl sm:text-4xl font-bold">
+                  Station 01 &middot; Dual School Captaincy
+                </h3>
+                <p id="stationDescription" class="text-muted text-base sm:text-[16.5px] font-normal leading-[1.82]">
+                  Served concurrently as <span class="hl-ink">Sports Captain</span> and <span class="hl-ink-sage">Discipline Captain</span>, cultivating calm decision-making, team cohesion, and organizational accountability.
+                </p>
+              </div>
+
+              <div class="lg:col-span-4 rounded-2xl p-6 border stone-divider bg-[var(--bg-secondary-botanical)] space-y-2">
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint font-bold">
+                  MERIDIAN REFLECTION
+                </span>
+                <p id="stationTakeaway" class="font-serif text-xl font-bold text-[var(--text-primary)] leading-snug">
+                  &ldquo;Calm leadership is quiet consistency when everyone else is fatigued.&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. SECTION 05 — 3D-TILT LUXURY CALLING CARD & QUIET NOTE MODAL
+         ====================================================================== -->
+    <section id="connect" class="border-t stone-divider py-24 sm:py-32">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3 reveal">
+          <div class="font-mono text-xs uppercase tracking-[0.2em] text-sage font-bold">
+            Section 05 &middot; Sanctuary Correspondence
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal">
+            A quiet space for <span class="font-bold">thoughtful dialogue</span>.
+          </h2>
+          <p class="text-muted text-base sm:text-[17px] font-normal leading-[1.82]">
+            Whether discussing <span class="hl-ink">C systems</span>, <span class="hl-ink-sage">autonomous AI workflows in Google Antigravity</span>, or <span class="hl-ink">visual storytelling</span>, I welcome meaningful conversation.
+          </p>
+        </div>
+
+        <!-- Interactive 3D-Tilt Luxury Calling Card -->
+        <div class="calling-card-wrapper max-w-2xl mx-auto mb-12 reveal">
+          <div
+            id="luxuryCallingCard"
+            class="calling-card-3d rounded-[2.25rem] p-8 sm:p-11 border stone-divider shadow-[var(--shadow-hover)] overflow-hidden"
+          >
+            <!-- Specular Sheen Overlay -->
+            <div class="calling-card-sheen" aria-hidden="true"></div>
+
+            <!-- Top Embossed Monogram & Coordinates -->
+            <div class="relative z-10 flex items-center justify-between pb-6 border-b stone-divider">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-full border stone-divider bg-[var(--bg-elevated)] flex items-center justify-center shadow-sm">
+                  <svg class="w-7 h-7" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="24" cy="24" r="20.5" stroke="var(--accent-sage)" stroke-width="1.3" />
+                    <path d="M16.5 16V26C16.5 29.866 19.634 33 23.5 33C27.366 33 30.5 29.866 30.5 26V16" stroke="var(--accent-sage)" stroke-width="2" stroke-linecap="round" />
+                    <path d="M23.5 16H32.5M28.5 16V29C28.5 32.3137 25.8137 35 22.5 35C20.5 35 18.8 33.9 18 32.4" stroke="var(--accent-amber)" stroke-width="1.85" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-serif text-2xl sm:text-3xl font-bold leading-none">
+                    <span class="hl-ink">Ujjwal Jain</span>
+                  </div>
+                  <div class="font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-sage mt-1.5">
+                    12.9716° N, 77.5946° E &middot; Bengaluru
+                  </div>
+                </div>
+              </div>
+
+              <span class="hidden sm:inline-flex hl-pill-amber font-mono text-[10px] uppercase tracking-wider">
+                Calling Card
+              </span>
+            </div>
+
+            <!-- Middle Signature Line -->
+            <div class="relative z-10 py-7 space-y-3">
+              <p class="font-serif italic text-2xl sm:text-[26px] text-[var(--text-primary)] leading-snug">
+                &ldquo;Deterministic precision in code; unhurried stillness through the lens.&rdquo;
+              </p>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <span class="hl-pill font-mono text-[11px]">C Systems &amp; Google Antigravity</span>
+                <span class="hl-pill-amber font-mono text-[11px]">@fleeting.realms</span>
+              </div>
+            </div>
+
+            <!-- Bottom Direct Actions -->
+            <div class="relative z-10 pt-6 border-t stone-divider flex flex-wrap items-center justify-between gap-4">
+              <a
+                href="https://www.linkedin.com/in/ujjwal-jain-a2b45a428/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary-editorial rounded-full px-6 py-3 text-xs sm:text-sm tracking-[0.08em] inline-flex items-center gap-2"
+              >
+                <span>Open LinkedIn Profile</span>
+                <span aria-hidden="true">&nearr;</span>
+              </a>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  data-copy-linkedin
+                  class="btn-stone-outline rounded-full px-4 py-3 text-xs font-mono uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5 text-sage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copy Profile URL</span>
+                </button>
+
+                <button
+                  id="openQuietNoteBtn"
+                  type="button"
+                  class="btn-stone-outline rounded-full px-4 py-3 text-xs font-mono uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <span>Compose a Quiet Note</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MINIMALIST LUXURY FOOTER
+       ======================================================================== -->
+  <footer class="relative z-10 border-t stone-divider py-12">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="font-serif text-base font-bold text-muted">
+        &copy; 2026 Ujjwal Jain &middot; Sanctuary Editorial
+      </div>
+
+      <div id="footerThemeIndicator" class="font-mono text-xs font-bold tracking-[0.14em] text-sage uppercase">
+        THEME // MORNING MIST
+      </div>
+
+      <a
+        href="#top"
+        class="btn-stone-outline rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-wider inline-flex items-center gap-1.5"
+      >
+        <span>Back to Top</span>
+        <span aria-hidden="true">&uarr;</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       SELECTED WORK DETAIL MODAL SHEET
+       ======================================================================== -->
+  <div
+    id="workModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="workModalTitle"
+  >
+    <div class="modal-sheet sanctuary-card w-full max-w-2xl rounded-[2rem] p-7 sm:p-10 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b stone-divider">
+        <span id="workModalCategory" class="hl-pill font-mono text-[11px] uppercase tracking-[0.14em]">
+          Category
+        </span>
+        <button
+          id="closeWorkModalBtn"
+          type="button"
+          aria-label="Close detail sheet"
+          class="btn-stone-outline rounded-full w-9 h-9 flex items-center justify-center text-muted hover:text-sage cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-6 space-y-6">
+        <h3 id="workModalTitle" class="font-serif text-3xl sm:text-4xl font-bold leading-snug">
+          Work Title
+        </h3>
+
+        <p id="workModalSummary" class="text-muted text-[16px] font-normal leading-[1.85]">
+          Summary text.
+        </p>
+
+        <div class="p-5 sm:p-6 rounded-2xl border stone-divider bg-[var(--bg-secondary-botanical)] space-y-2.5">
+          <span class="block font-mono text-[11px] uppercase tracking-[0.16em] text-sage font-bold">
+            Architectural Notes &amp; Key Takeaways
+          </span>
+          <p id="workModalDetail" class="text-[15px] text-[var(--text-primary)] font-normal leading-[1.8]">
+            Detail text.
+          </p>
+        </div>
+
+        <div id="workModalTags" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t stone-divider flex flex-wrap items-center justify-between gap-4">
+        <span id="workModalMeta" class="font-mono text-xs font-bold text-faint">Metadata</span>
+        <a
+          href="https://www.linkedin.com/in/ujjwal-jain-a2b45a428/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary-editorial rounded-full px-5 py-2.5 text-xs font-mono tracking-wider inline-flex items-center gap-1.5"
+        >
+          <span>Discuss on LinkedIn</span>
+          <span>&nearr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE "COMPOSE A QUIET NOTE" MODAL
+       ======================================================================== -->
+  <div
+    id="quietNoteModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quietNoteModalTitle"
+  >
+    <div class="modal-sheet sanctuary-card w-full max-w-xl rounded-[2rem] p-7 sm:p-10 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b stone-divider">
+        <span class="hl-pill-amber font-mono text-[11px] uppercase tracking-[0.14em]">
+          Sanctuary Dispatch
+        </span>
+        <button
+          id="closeQuietNoteBtn"
+          type="button"
+          aria-label="Close quiet note composer"
+          class="btn-stone-outline rounded-full w-9 h-9 flex items-center justify-center text-muted hover:text-sage cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-6 space-y-5">
+        <div>
+          <h3 id="quietNoteModalTitle" class="font-serif text-3xl font-bold">
+            Compose a Quiet Note
+          </h3>
+          <p class="text-muted text-sm font-normal mt-1">
+            Craft your note below. Upon submission, it is formatted and copied to your clipboard ready for <span class="font-bold text-[var(--text-primary)]">LinkedIn</span>.
+          </p>
+        </div>
+
+        <form id="quietNoteForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="noteSenderName" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-primary)] font-bold mb-1.5">
+                Name
+              </label>
+              <input
+                id="noteSenderName"
+                type="text"
+                required
+                placeholder="e.g. Aarav Mehta"
+                class="w-full rounded-2xl px-4 py-3 text-sm bg-[var(--bg-primary)] border stone-divider text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent-sage)] transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="noteSenderEmail" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-primary)] font-bold mb-1.5">
+                Email
+              </label>
+              <input
+                id="noteSenderEmail"
+                type="email"
+                required
+                placeholder="aarav@domain.com"
+                class="w-full rounded-2xl px-4 py-3 text-sm bg-[var(--bg-primary)] border stone-divider text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent-sage)] transition-colors"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="noteSubject" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-primary)] font-bold mb-1.5">
+              Subject
+            </label>
+            <select
+              id="noteSubject"
+              class="w-full rounded-2xl px-4 py-3 text-sm bg-[var(--bg-primary)] border stone-divider text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-sage)] transition-colors"
+            >
+              <option value="Computer Science & Systems">Computer Science &amp; Systems</option>
+              <option value="Autonomous AI Collaboration">Autonomous AI Collaboration</option>
+              <option value="Photography & Visual Direction">Photography &amp; Visual Direction</option>
+              <option value="Academic Exchange">Academic Exchange</option>
+              <option value="General Hello">General Hello</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="noteBody" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-primary)] font-bold mb-1.5">
+              Message
+            </label>
+            <textarea
+              id="noteBody"
+              rows="4"
+              required
+              placeholder="Share your thoughts..."
+              class="w-full rounded-2xl px-4 py-3 text-sm bg-[var(--bg-primary)] border stone-divider text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:border-[var(--accent-sage)] transition-colors resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full btn-primary-editorial rounded-full py-3.5 text-xs sm:text-sm tracking-[0.1em] cursor-pointer"
+          >
+            Send Quiet Note
+          </button>
+        </form>
+
+        <!-- Confirmation State -->
+        <div id="quietNoteSuccess" class="hidden p-6 rounded-2xl border stone-divider bg-[var(--accent-sage-soft)] space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs uppercase tracking-wider text-sage font-bold">
+              Dispatch Prepared &amp; Copied
+            </span>
+            <button type="button" id="composeAnotherBtn" class="font-mono text-[11px] font-bold underline text-muted hover:text-[var(--text-primary)] cursor-pointer">
+              Write Another
+            </button>
+          </div>
+          <p class="text-sm text-[var(--text-primary)] font-normal leading-relaxed">
+            Thank you. Your correspondence has been formatted and copied to your clipboard so you can paste it directly into a LinkedIn message for <span class="font-bold">Ujjwal Jain</span>.
+          </p>
+          <a
+            href="https://www.linkedin.com/in/ujjwal-jain-a2b45a428/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary-editorial rounded-full px-5 py-2.5 text-xs tracking-wider inline-flex items-center gap-2"
+          >
+            <span>Open LinkedIn Profile</span>
+            <span>&nearr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CALM TOAST NOTIFICATION
+       ======================================================================== -->
+  <div
+    id="sanctuaryToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-400"
+  >
+    <div class="sanctuary-card rounded-full px-5 py-3 flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-amber)]"></span>
+      <span id="sanctuaryToastText" class="font-mono text-xs font-bold text-[var(--text-primary)]">
+        LinkedIn URL copied to clipboard
+      </span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT INTERACTIVITY
+       ======================================================================== -->
+  <script>
+    (function () {
+      const LINKEDIN_URL = 'https://www.linkedin.com/in/ujjwal-jain-a2b45a428/';
+
+      /* ----------------------------------------------------------------------
+         1. TOP READING PROGRESS HAIRLINE
+         ---------------------------------------------------------------------- */
+      const readingProgress = document.getElementById('readingProgress');
+      function updateReadingProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+        readingProgress.style.transform = `scaleX(${ratio})`;
+      }
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+      updateReadingProgress();
+
+      /* ----------------------------------------------------------------------
+         2. LIVE REAL-TIME BENGALURU IST CLOCK
+         ---------------------------------------------------------------------- */
+      const liveIstClock = document.getElementById('liveIstClock');
+      function updateIstClock() {
+        if (!liveIstClock) return;
+        try {
+          const now = new Date();
+          const formatter = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          });
+          liveIstClock.textContent = `${formatter.format(now)} IST`;
+        } catch (e) {
+          liveIstClock.textContent = '12:45:00 IST';
+        }
+      }
+      updateIstClock();
+      setInterval(updateIstClock, 1000);
+
+      /* ----------------------------------------------------------------------
+         3. THEME SWITCHER ("MORNING MIST" DEFAULT <-> "TWILIGHT MOSS")
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeIcon = document.getElementById('themeIcon');
+      const footerThemeIndicator = document.getElementById('footerThemeIndicator');
+
+      const moonIcon = `
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>`;
+      const sunIcon = `
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>`;
+
+      function applySanctuaryTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        try {
+          localStorage.setItem('uj_sanctuary_editorial_theme', theme);
+        } catch (e) {}
+
+        if (theme === 'moss') {
+          themeLabel.textContent = 'Morning Mist';
+          themeIcon.innerHTML = sunIcon;
+          if (footerThemeIndicator) footerThemeIndicator.textContent = 'THEME // TWILIGHT MOSS';
+        } else {
+          themeLabel.textContent = 'Twilight Moss';
+          themeIcon.innerHTML = moonIcon;
+          if (footerThemeIndicator) footerThemeIndicator.textContent = 'THEME // MORNING MIST';
+        }
+      }
+
+      try {
+        const saved = localStorage.getItem('uj_sanctuary_editorial_theme');
+        if (saved === 'moss' || saved === 'mist') {
+          applySanctuaryTheme(saved);
+        }
+      } catch (e) {}
+
+      themeToggleBtn.addEventListener('click', () => {
+        const active = htmlEl.getAttribute('data-theme');
+        applySanctuaryTheme(active === 'mist' ? 'moss' : 'mist');
+      });
+
+      /* ----------------------------------------------------------------------
+         4. MOBILE NAVIGATION DRAWER
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. COPY LINKEDIN URL & TOAST FEEDBACK
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById('sanctuaryToast');
+      const toastTextEl = document.getElementById('sanctuaryToastText');
+      let toastTimeout = null;
+
+      function showSanctuaryToast(message) {
+        toastTextEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-3');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-3');
+        }, 3200);
+      }
+
+      function copyToClipboardSafe(text, toastMessage) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showSanctuaryToast(toastMessage);
+        } catch (err) {
+          showSanctuaryToast(text);
+        }
+        document.body.removeChild(textarea);
+      }
+
+      document.querySelectorAll('[data-copy-linkedin]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyToClipboardSafe(LINKEDIN_URL, 'LinkedIn URL copied to clipboard');
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. INTERACTIVE "VIEWFINDER & ASTROLABE" RELIC (FOCUS MODES + TILT)
+         ---------------------------------------------------------------------- */
+      const focusModesData = {
+        systems: {
+          outerDeg: 0,
+          innerDeg: 0,
+          degreeLabel: '000° MERIDIAN',
+          tag: 'ACTIVE FOCUS // SYSTEMS',
+          coord: 'ISO C99',
+          headline: 'Linked-List String Structures & Discrete Math',
+          sub: 'Low-level C structures, file-less string engines, and formal edge-case verification at UNSW Bengaluru.'
+        },
+        ai: {
+          outerDeg: 90,
+          innerDeg: -45,
+          degreeLabel: '090° REASONING',
+          tag: 'ACTIVE FOCUS // AI AGENTS',
+          coord: 'ANTIGRAVITY',
+          headline: 'Autonomous Research & Reasoning Pipelines',
+          sub: 'Multi-step agent workflows crafted in Google Antigravity to synthesize technical literature cleanly.'
+        },
+        lens: {
+          outerDeg: 180,
+          innerDeg: 45,
+          degreeLabel: '180° APERTURE',
+          tag: 'ACTIVE FOCUS // LENS',
+          coord: 'S24 ULTRA',
+          headline: '@fleeting.realms · Atmospheric Photography & Reels',
+          sub: 'Capturing early morning light in Cubbon Park, quiet sanctuaries, and architectural geometry.'
+        },
+        rails: {
+          outerDeg: 270,
+          innerDeg: -90,
+          degreeLabel: '270° CORRIDOR',
+          tag: 'ACTIVE FOCUS // RAILS',
+          coord: 'INDIAN RAIL',
+          headline: 'Scenic Railway Corridors & Disciplined Leadership',
+          sub: 'Lifelong appreciation for rhythmic cross-country train journeys and calm organizational stewardship.'
+        }
+      };
+
+      const astrolabeOuterRing = document.getElementById('astrolabeOuterRing');
+      const astrolabeInnerRing = document.getElementById('astrolabeInnerRing');
+      const astrolabeDegree = document.getElementById('astrolabeDegree');
+      const telemetryTag = document.getElementById('telemetryTag');
+      const telemetryCoord = document.getElementById('telemetryCoord');
+      const telemetryHeadline = document.getElementById('telemetryHeadline');
+      const telemetrySub = document.getElementById('telemetrySub');
+      const focusModeBtns = document.querySelectorAll('.focus-mode-btn');
+
+      focusModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const modeKey = btn.getAttribute('data-focus-mode');
+          const mode = focusModesData[modeKey];
+          if (!mode) return;
+
+          focusModeBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          astrolabeOuterRing.style.transform = `rotate(${mode.outerDeg}deg)`;
+          astrolabeInnerRing.style.transform = `rotate(${mode.innerDeg}deg)`;
+          astrolabeDegree.textContent = mode.degreeLabel;
+          telemetryTag.textContent = mode.tag;
+          telemetryCoord.textContent = mode.coord;
+          telemetryHeadline.textContent = mode.headline;
+          telemetrySub.textContent = mode.sub;
+        });
+      });
+
+      // Subtle Pointer-Tilt Physics on Astrolabe Stage
+      const astrolabeCard = document.getElementById('astrolabeCard');
+      const astrolabeTiltStage = document.getElementById('astrolabeTiltStage');
+      if (astrolabeCard && astrolabeTiltStage) {
+        astrolabeCard.addEventListener('mousemove', (e) => {
+          const rect = astrolabeCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          astrolabeTiltStage.style.transform = `rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+        });
+        astrolabeCard.addEventListener('mouseleave', () => {
+          astrolabeTiltStage.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         7. INTERACTIVE CURATED ARCHIVE FILTERING
+         ---------------------------------------------------------------------- */
+      const filterPills = document.querySelectorAll('.filter-pill');
+      const workItems = document.querySelectorAll('.work-item');
+
+      filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const filter = pill.getAttribute('data-filter');
+
+          filterPills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+
+          workItems.forEach((item) => {
+            const cats = (item.getAttribute('data-categories') || '').split(',').map((s) => s.trim());
+            const matches = filter === 'all' || cats.includes(filter);
+
+            if (matches) {
+              item.style.display = 'flex';
+              requestAnimationFrame(() => {
+                item.classList.remove('filtering-out');
+              });
+            } else {
+              item.classList.add('filtering-out');
+              setTimeout(() => {
+                if (item.classList.contains('filtering-out')) {
+                  item.style.display = 'none';
+                }
+              }, 240);
+            }
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         8. ARCHIVE DOSSIER DETAIL SHEET MODAL
+         ---------------------------------------------------------------------- */
+      const workDetails = {
+        'c-string-engine': {
+          category: 'Systems & CS · 2026',
+          title: 'Linked-List String Engine & File-Less C Utilities',
+          summary:
+            'Custom dynamic string manipulation library in C avoiding standard file dependencies, engineered for deterministic memory safety and exact mathematical spec compliance.',
+          detail:
+            'Built from first principles in ISO C99 during first-year Computer Science coursework at UNSW Bengaluru. Implements node-level dynamic allocation, traversal, concatenation, slicing, and strict pointer hygiene without relying on high-level abstractions.',
+          tags: ['ISO C99', 'Linked-List Structures', 'Zero File Dependencies', 'Memory Safety'],
+          meta: '2026 · SYSTEMS & COMPUTER SCIENCE'
+        },
+        'autonomous-workflows': {
+          category: 'AI & Tooling · 2026',
+          title: 'Autonomous Research & Reasoning Workflows',
+          summary:
+            'Modular agent orchestration built in Google Antigravity to synthesize technical documentation, verify hypotheses without leakage, and present structured findings on clean web dashboards.',
+          detail:
+            'Separates evidence retrieval from hypothesis evaluation so every step of technical synthesis remains auditable, reproducible, and free of context contamination.',
+          tags: ['Google Antigravity', 'Autonomous Agents', 'Technical Synthesis', 'Clean Web UI'],
+          meta: '2026 · AI & TOOLING'
+        },
+        'numbas-audit': {
+          category: 'Systems & CS · SEP 2026',
+          title: 'Numbas Assessment Engine — Formal Bug Discovery',
+          summary:
+            'Uncovered an edge-case evaluation defect in Newcastle University’s Numbas mathematics assessment platform and submitted a formal bug report during first-year coursework.',
+          detail:
+            'Isolated a subtle symbolic boundary condition during discrete mathematics problem solving, constructed minimal reproducible test inputs, and formally documented the defect for platform maintainers.',
+          tags: ['Discrete Mathematics', 'Numbas Platform', 'Formal Bug Report', 'Edge-Case Verification'],
+          meta: 'SEP 2026 · SYSTEMS & CS'
+        },
+        'fleeting-realms': {
+          category: 'Visual & Craft · ONGOING',
+          title: '@fleeting.realms — Atmospheric Visual Journal',
+          summary:
+            'Curated mobile photography and cinematic Reels shot on Samsung Galaxy S24 Ultra, documenting early morning light in Cubbon Park and rhythmic long-distance train journeys.',
+          detail:
+            'A quiet visual archive celebrating natural morning light, architectural stillness across Bengaluru, and the unhurried cadence of Indian railway travel.',
+          tags: ['@fleeting.realms', 'Samsung Galaxy S24 Ultra', 'Cubbon Park', 'Scenic Rail Journeys'],
+          meta: 'ONGOING · VISUAL & CRAFT'
+        }
+      };
+
+      const workModal = document.getElementById('workModal');
+      const closeWorkModalBtn = document.getElementById('closeWorkModalBtn');
+      const workModalCategory = document.getElementById('workModalCategory');
+      const workModalTitle = document.getElementById('workModalTitle');
+      const workModalSummary = document.getElementById('workModalSummary');
+      const workModalDetail = document.getElementById('workModalDetail');
+      const workModalTags = document.getElementById('workModalTags');
+      const workModalMeta = document.getElementById('workModalMeta');
+
+      function openWorkModal(workId) {
+        const data = workDetails[workId];
+        if (!data) return;
+
+        workModalCategory.textContent = data.category;
+        workModalTitle.textContent = data.title;
+        workModalSummary.textContent = data.summary;
+        workModalDetail.textContent = data.detail;
+        workModalMeta.textContent = data.meta;
+
+        workModalTags.innerHTML = '';
+        data.tags.forEach((tag) => {
+          const pill = document.createElement('span');
+          pill.className = 'font-mono text-[11px] font-bold px-3 py-1 rounded-full border stone-divider text-[var(--text-primary)]';
+          pill.textContent = tag;
+          workModalTags.appendChild(pill);
+        });
+
+        workModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeWorkModal() {
+        workModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      workItems.forEach((item) => {
+        const id = item.getAttribute('data-work-id');
+        item.addEventListener('click', () => openWorkModal(id));
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openWorkModal(id);
+          }
+        });
+      });
+
+      closeWorkModalBtn.addEventListener('click', closeWorkModal);
+      workModal.addEventListener('click', (e) => {
+        if (e.target === workModal) closeWorkModal();
+      });
+
+      /* ----------------------------------------------------------------------
+         9. INTERACTIVE RAIL-TRACK CHRONICLE STATIONS (4 STATIONS)
+         ---------------------------------------------------------------------- */
+      const chronicleStations = [
+        {
+          date: 'LEADERSHIP HERITAGE',
+          sector: 'STATION 01 · GOVERNANCE & COHESION',
+          title: 'Station 01 · Dual School Captaincy',
+          description:
+            'Served concurrently as <span class="hl-ink">Sports Captain</span> and <span class="hl-ink-sage">Discipline Captain</span>, cultivating calm decision-making, team cohesion, and organizational accountability.',
+          takeaway: '“Calm leadership is quiet consistency when everyone else is fatigued.”',
+          progress: '25%'
+        },
+        {
+          date: 'AUG 2026',
+          sector: 'STATION 02 · ACADEMIC MATRICULATION',
+          title: 'Station 02 · UNSW Bengaluru Matriculation',
+          description:
+            'Began the <span class="hl-ink">Bachelor of Science in Computer Science</span> in Bengaluru, diving into <span class="hl-ink-sage">low-level C programming</span>, discrete mathematics, and organizational design.',
+          takeaway: '“Strong abstractions are built only by understanding what happens beneath them.”',
+          progress: '50%'
+        },
+        {
+          date: 'SEP 2026',
+          sector: 'STATION 03 · FORMAL VERIFICATION',
+          title: 'Station 03 · Numbas System Audit',
+          description:
+            'Identified and formally reported a software defect in <span class="hl-ink">Newcastle University’s Numbas</span> assessment environment through <span class="hl-ink-sage">methodical edge-case testing</span>.',
+          takeaway: '“Never accept an automated result without verifying the underlying logic.”',
+          progress: '75%'
+        },
+        {
+          date: 'PRESENT',
+          sector: 'STATION 04 · CURRENT HORIZONS',
+          title: 'Station 04 · Autonomous AI & @fleeting.realms',
+          description:
+            'Building autonomous agent tooling in <span class="hl-ink">Google Antigravity</span>, expanding his visual portfolio across <span class="hl-ink-sage">Bengaluru and India’s rail routes</span>, and exploring global second-year CS horizons.',
+          takeaway: '“Stillness is a discipline; the lens simply records what patience notices.”',
+          progress: '100%'
+        }
+      ];
+
+      const stationBtns = document.querySelectorAll('.station-btn');
+      const railProgressTrack = document.getElementById('railProgressTrack');
+      const stationDateBadge = document.getElementById('stationDateBadge');
+      const stationSector = document.getElementById('stationSector');
+      const stationTitle = document.getElementById('stationTitle');
+      const stationDescription = document.getElementById('stationDescription');
+      const stationTakeaway = document.getElementById('stationTakeaway');
+
+      function activateStation(index) {
+        const stn = chronicleStations[index];
+        if (!stn) return;
+
+        stationBtns.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === index);
+        });
+
+        if (railProgressTrack) railProgressTrack.style.width = stn.progress;
+        stationDateBadge.textContent = stn.date;
+        stationSector.textContent = stn.sector;
+        stationTitle.textContent = stn.title;
+        stationDescription.innerHTML = stn.description;
+        stationTakeaway.textContent = stn.takeaway;
+      }
+
+      stationBtns.forEach((btn) => {
+        const idx = parseInt(btn.getAttribute('data-station'), 10);
+        btn.addEventListener('click', () => activateStation(idx));
+        btn.addEventListener('mouseenter', () => activateStation(idx));
+      });
+
+      /* ----------------------------------------------------------------------
+         10. 3D-TILT LUXURY CALLING CARD INTERACTION + SPECULAR SHEEN
+         ---------------------------------------------------------------------- */
+      const callingCard = document.getElementById('luxuryCallingCard');
+      if (callingCard) {
+        callingCard.addEventListener('mousemove', (e) => {
+          const rect = callingCard.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width;
+          const relY = (e.clientY - rect.top) / rect.height;
+          const x = relX - 0.5;
+          const y = relY - 0.5;
+          callingCard.style.setProperty('--sheen-x', `${(relX * 100).toFixed(1)}%`);
+          callingCard.style.setProperty('--sheen-y', `${(relY * 100).toFixed(1)}%`);
+          callingCard.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+        });
+        callingCard.addEventListener('mouseleave', () => {
+          callingCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         11. "COMPOSE A QUIET NOTE" MODAL & FORM
+         ---------------------------------------------------------------------- */
+      const quietNoteModal = document.getElementById('quietNoteModal');
+      const openQuietNoteBtn = document.getElementById('openQuietNoteBtn');
+      const closeQuietNoteBtn = document.getElementById('closeQuietNoteBtn');
+      const quietNoteForm = document.getElementById('quietNoteForm');
+      const quietNoteSuccess = document.getElementById('quietNoteSuccess');
+      const composeAnotherBtn = document.getElementById('composeAnotherBtn');
+
+      function openQuietNoteModal() {
+        quietNoteModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeQuietNoteModal() {
+        quietNoteModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      openQuietNoteBtn.addEventListener('click', openQuietNoteModal);
+      closeQuietNoteBtn.addEventListener('click', closeQuietNoteModal);
+      quietNoteModal.addEventListener('click', (e) => {
+        if (e.target === quietNoteModal) closeQuietNoteModal();
+      });
+
+      quietNoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('noteSenderName').value.trim();
+        const email = document.getElementById('noteSenderEmail').value.trim();
+        const theme = document.getElementById('noteSubject').value;
+        const body = document.getElementById('noteBody').value.trim();
+
+        const formatted = `Hello Ujjwal,\n\n[${theme}]\n${body}\n\nWarmly,\n${name} (${email})`;
+        copyToClipboardSafe(formatted, 'Quiet note formatted & copied to clipboard');
+
+        quietNoteForm.classList.add('hidden');
+        quietNoteSuccess.classList.remove('hidden');
+      });
+
+      composeAnotherBtn.addEventListener('click', () => {
+        quietNoteForm.reset();
+        quietNoteSuccess.classList.add('hidden');
+        quietNoteForm.classList.remove('hidden');
+      });
+
+      // Global Escape key handler for modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (workModal.classList.contains('open')) closeWorkModal();
+          if (quietNoteModal.classList.contains('open')) closeQuietNoteModal();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         12. GENTLE INTERSECTION OBSERVER SCROLL REVEALS
+         ---------------------------------------------------------------------- */
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
